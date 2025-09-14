@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanya Kumari | Social Media Marketing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f5f5f5;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('assets/header10.jpg') no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 5rem 1rem 8rem 1rem;
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+    }
+
+    header h1, header p {
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: #f1f1f1;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      color: #ddd;
+    }
+
+    /* Profile Picture */
+    .profile-container {
+      position: relative;
+      margin-top: -6rem;
+      text-align: center;
+    }
+
+    .profile-pic {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      border: 6px solid #fff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      object-fit: cover;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(37, 211, 102, 0.6), 0 0 30px rgba(255, 106, 91, 0.6);
+    }
+
+    section {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    h2 {
+      text-align: center;
+      color: #444;
+    }
+
+    .services, .portfolio-gallery, .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card, .testimonial, .portfolio-item {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover, .testimonial:hover, .portfolio-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .card h3, .testimonial h3 {
+      margin-top: 0;
+      color: #222;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      margin: 2rem auto;
+      padding-left: 40px;
+      border-left: 3px solid #ccc;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, #ff6a5b, #25D366);
+      border-radius: 5px;
+    }
+
+    .experience-item {
+      position: relative;
+      margin-bottom: 2rem;
+      background: #fff;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .experience-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 20px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border: 3px solid #25D366;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px #f5f5f5;
+    }
+
+    .experience-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .experience-item h3 {
+      margin-top: 0;
+      color: #222;
+      font-size: 1.2rem;
+    }
+
+    .experience-item i {
+      margin-right: 8px;
+      color: #444;
+    }
+
+    .experience-item ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    footer {
+      text-align: center;
+      background: #222;
+      color: #ccc;
+      padding: 1.5rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin: 1rem;
+      padding: 1rem 2rem;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    }
+
+    .btn-email {
+      background: linear-gradient(45deg, #D44638, #ff6a5b);
+      box-shadow: 0 4px 12px rgba(212, 70, 56, 0.4);
+    }
+
+    .btn-email:hover {
+      background: linear-gradient(45deg, #a6362c, #e25544);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(45deg, #25D366, #128C7E);
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-whatsapp:hover {
+      background: linear-gradient(45deg, #1da851, #0d6d5b);
+    }
+
+    .btn-group {
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    .about {
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 700px;
+      margin: auto;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .contact-icons a {
+      display: inline-block;
+      margin: 0 10px;
+      font-size: 1.8rem;
+      color: #555;
+      transition: color 0.3s, transform 0.3s, text-shadow 0.3s;
+      opacity: 0;
+      animation: fadeInUp 0.8s ease forwards;
+    }
+
+    .contact-icons a:nth-child(1) { animation-delay: 0.2s; }
+    .contact-icons a:nth-child(2) { animation-delay: 0.4s; }
+    .contact-icons a:nth-child(3) { animation-delay: 0.6s; }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .contact-icons a:hover {
+      text-decoration: none;
+      transform: translateY(-5px) scale(1.2);
+    }
+
+    .contact-icons a.instagram:hover {
+      color: #E4405F;
+      text-shadow: 0 0 15px rgba(228, 64, 95, 0.7);
+    }
+
+    .contact-icons a.youtube:hover {
+      color: #FF0000;
+      text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    }
+
+    .contact-icons a.phone:hover {
+      color: #25D366;
+      text-shadow: 0 0 15px rgba(37, 211, 102, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Tanya Kumari</h1>
+    <p>Social Media Marketing Specialist</p>
+  </header>
+
+  <!-- Profile Picture -->
+  <div class="profile-container">
+    <img src="assets/profile.jpg" alt="Tanya Kumari" class="profile-pic">
+  </div>
+
+  <!-- About -->
+  <section class="about">
+    <h2>About Me</h2>
+    <p>Hello! I’m Tanya Kumari, a passionate social media marketer who loves helping brands grow through engaging content and smart strategies. With experience across platforms like Instagram, YouTube, and Facebook, I specialize in creating meaningful connections between brands and their audiences.</p>
+  </section>
+
+  <!-- Expertise -->
+  <section>
+    <h2>My Expertise</h2>
+    <div class="services">
+      <div class="card">
+        <h3>Content Creation</h3>
+        <p>Engaging posts, eye-catching graphics, and impactful storytelling that align with your brand’s voice. From Instagram reels to professional YouTube videos, I craft content that resonates.</p>
+      </div>
+      <div class="card">
+        <h3>Social Media Management</h3>
+        <p>Strategic planning, consistent posting, audience engagement, and performance tracking across multiple platforms to grow your brand organically and effectively.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section>
+    <h2>Portfolio</h2>
+    <div class="portfolio-gallery">
+      <div class="portfolio-item">
+        <h3>Instagram Campaign</h3>
+        <p>A lifestyle campaign designed to boost engagement with reels and stories. Achieved 40% growth in interactions.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>YouTube Growth</h3>
+        <p>Developed a video content strategy that increased subscribers and watch time for a client’s channel by 60%.</p>
+      </div>
+      <div class="portfolio-item">
+        <h3>Facebook Engagement</h3>
+        <p>Launched interactive posts and ad campaigns that boosted page likes and audience engagement by 35%.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section>
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="experience-item">
+        <h3><i class="fab fa-instagram"></i> Neo Paw Paradise (Pet Niche Instagram Page) | 2025 – Present</h3>
+        <ul>
+          <li>Built and grew @NeoPawParadise from scratch to 778+ followers organically, achieving 1.2M total reach.</li>
+          <li>Created engaging Reels, Stories, and Carousel Posts focused on pet care and lifestyle content.</li>
+          <li>Developed a content calendar strategy balancing informative, entertaining, and brand-collaboration content.</li>
+          <li>Collaborated with multiple pet brands to create product-focused content including reels, stories, and captions.</li>
+          <li>Achieved an average of 10K+ views per reel by leveraging trending audio and niche-focused hashtags.</li>
+          <li>Designed posters and creatives using Canva and AI tools.</li>
+          <li>Analyzed performance insights to refine posting strategy and boost growth.</li>
+        </ul>
+      </div>
+      <div class="experience-item">
+        <h3><i class="fas fa-paint-brush"></i> Freelance Creative Designer | 2025 – Present</h3>
+        <ul>
+          <li>Designed social media posters, ads, and brochures (e.g., Germany study visa campaigns, pet awareness posters).</li>
+          <li>Created branded content tailored for Instagram growth and engagement.</li>
+          <li>Delivered content combining professional design with audience-focused messaging.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section>
+    <h2>Testimonials</h2>
+    <div class="testimonials">
+      <div class="testimonial">
+        <h3>Ravi Sharma</h3>
+        <p>“Tanya completely transformed our Instagram presence. Our engagement has doubled, and her content is always creative and on-brand.”</p>
+      </div>
+      <div class="testimonial">
+        <h3>Priya Singh</h3>
+        <p>“Her management skills are incredible. She keeps our brand consistent and helps us connect meaningfully with our audience.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section style="text-align:center;">
+    <h2>Let’s Work Together</h2>
+    <p>If you’re looking to grow your online presence through creative content and smart strategies, I’d love to help.</p>
+    <div class="contact-icons">
+      <a href="https://www.instagram.com/reveriemodeof_tanya?igsh=MTNlMmQ3eWM1YTl0eA%3D%3D&utm_source=qr" target="_blank" title="Instagram" class="instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.youtube.com/results?search_query=neopawparadise" target="_blank" title="YouTube" class="youtube"><i class="fab fa-youtube"></i></a>
+      <a href="tel:+919779841579" title="Call Tanya" class="phone"><i class="fas fa-phone"></i></a>
+    </div>
+    <div class="btn-group">
+      <a href="mailto:tanyakumari3020@gmail.com" class="btn btn-email">📧 Email Tanya</a>
+      <a href="https://wa.me/919779841579" target="_blank" class="btn btn-whatsapp">💬 WhatsApp Tanya</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Tanya Kumari | Social Media Marketing Portfolio</p>
+  </footer>
+
+</body>
+</html>
